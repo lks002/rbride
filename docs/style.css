@@ -1,5 +1,70 @@
+* {box-sizing: border-box; }
 
-            body {background: #1e1e1e; color: #ddd; font-family: sans-serif; }
-            button {padding:12px 20px; font-size:18px; }
-      
-        
+body {
+    margin: 0;
+    background: #1e1e1e;
+    color: #ddd;
+    font-family: sans-serif
+
+}
+#app {
+    height:100dvh;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 44px 1fr 180px 26px;
+    grid-template-areas: 
+        "toolbar   toolbar"
+        "explorer  editor"
+        "explorer  console"
+        "status    status";
+}
+
+#toolbar {grid-area: toolbar; background: #333; display: flex; align-items: center; gap:12px; padding: 0 10px;}
+#explorer {grid-area: explorer; background: #252526; overflow: auto; padding: 10px; }
+#editor {grid-area:editor; min-height: 0; }
+#console {grid-area: console; background: #151515; overflow: auto; padding: 10px; }
+#status {grid-area: status; background: #0f5e61; font-size: 13px; padding: 4px 10px; }
+
+h2 { margin: 0 0 8px; font-size: 14px; color: #aaa; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 8px 4px; }
+pre { margin: 0; white-space: pre-wrap;}
+
+button {padding: 8px 14x; font-size: 16px; }
+
+#editor textarea {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    resize: none;
+    background: #1e1e1e;
+    color: #ddd;
+    font-family: monospace;
+    padding: 10px
+}
+
+#btnMenu {  display: none; }
+ 
+@media (max-width: 700px) {
+    #app {
+         grid-template-columns: 1fr;
+         grid-template-rows: 48px 1fr 140x 26px;
+          grid-template-areas: 
+          "toolbar"
+          "editor"
+          "console"
+          "status";
+    }
+    #btnMenu { display: inline-block; }
+    #explorer {
+        position: fixed;
+        top: 48px;
+        bottom: 26px;
+        left: 0;
+        width: 80vw;
+        z-index: 10;
+        transform: translateX(-100%);
+        transition: transform 0.2s;
+    }
+    #explorer.aberto {transform: translateX(0); }
+}
