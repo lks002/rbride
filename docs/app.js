@@ -1,5 +1,6 @@
- const botao = document.getElementById("btn");
-            const msg = document.getElementById("msg");
-            botao.addEventListener("click", () => {
-                msg.textContent = "funcionou!";
-            });
+const btnMenu = document.getElementById("btnMenu");
+const explorer = document.getElementById("explorer");
+
+btnMenu.addEventListener("click", () => {
+    explorer.classList.toagle("aberto");
+});

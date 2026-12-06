@@ -7,9 +7,33 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h1>Minha IDE Java</h1>
-        <button id="btn">clique aqui</button>
-        <p id="msg"></p>
+        <div id="app">
+            <header id="toolbar">
+                <button id="btnMenu">☰</button>
+                <strong>rbrIDE</strong>
+                <button id="btnRun">▶ Executar</button>
+            </header>
+
+            <aside id="explorer">
+                <h2>Explorador</h2>
+                <ul>
+                    <li>📁 src</li>
+                    <li>📄 Main.java</li>
+                </ul>
+            </aside>
+            
+            <main id="editor">
+                <textarea placeholder="Escreva seu código java aqui..."></textarea>
+                </main>
+
+                <section id="console">
+                    <h2>Console</h2>
+                    <pre>A saída do programa aparecerá aqui.</pre>
+                </section>
+
+                <footer id="status">Pronto</footer>
+        </div>
+
 
         <script src="app.js"></script>
     </body>
