@@ -67,4 +67,15 @@ button {padding: 8px 14x; font-size: 16px; }
         transition: transform 0.2s;
     }
     #explorer.aberto {transform: translateX(0); }
+
+    button {
+    background: #3a3a3a;
+    color: #eee;
+    border: 1px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover { background: #4a4a4a; }
+
+#editor textarea:focus { outline: none; }
 }
